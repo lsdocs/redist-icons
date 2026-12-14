@@ -130,6 +130,7 @@ pub(super) fn find_part_15(slug: &str) -> Option<Icon> {
         "tui" => Some(icons::SI_TUI),
         "tumblr" => Some(icons::SI_TUMBLR),
         "turbo" => Some(icons::SI_TURBO),
+        "turbopack" => Some(icons::SI_TURBOPACK),
         "turborepo" => Some(icons::SI_TURBOREPO),
         "turbosquid" => Some(icons::SI_TURBOSQUID),
         "turkishairlines" => Some(icons::SI_TURKISHAIRLINES),
@@ -202,7 +203,6 @@ pub(super) fn find_part_15(slug: &str) -> Option<Icon> {
         "utorrent" => Some(icons::SI_UTORRENT),
         "uv" => Some(icons::SI_UV),
         "v" => Some(icons::SI_V),
-        "v0" => Some(icons::SI_V0),
         _ => None,
     }
 }
