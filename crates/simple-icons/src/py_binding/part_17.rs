@@ -3,6 +3,7 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_17(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_XSTATE", icons::SI_XSTATE)?;
     m.add("SI_XUBUNTU", icons::SI_XUBUNTU)?;
     m.add("SI_XYFLOW", icons::SI_XYFLOW)?;
     m.add("SI_YAAK", icons::SI_YAAK)?;

@@ -130,6 +130,7 @@ pub(super) fn bind_part_15(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_TUI", icons::SI_TUI)?;
     m.add("SI_TUMBLR", icons::SI_TUMBLR)?;
     m.add("SI_TURBO", icons::SI_TURBO)?;
+    m.add("SI_TURBOPACK", icons::SI_TURBOPACK)?;
     m.add("SI_TURBOREPO", icons::SI_TURBOREPO)?;
     m.add("SI_TURBOSQUID", icons::SI_TURBOSQUID)?;
     m.add("SI_TURKISHAIRLINES", icons::SI_TURKISHAIRLINES)?;
@@ -202,6 +203,5 @@ pub(super) fn bind_part_15(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_UTORRENT", icons::SI_UTORRENT)?;
     m.add("SI_UV", icons::SI_UV)?;
     m.add("SI_V", icons::SI_V)?;
-    m.add("SI_V0", icons::SI_V0)?;
     Ok(())
 }
