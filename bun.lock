@@ -38,7 +38,7 @@
     "crates/octicons": {
       "name": "@redist-icons/octicons",
       "dependencies": {
-        "@primer/octicons": "19.43.0",
+        "@primer/octicons": "19.44.0",
         "common": "workspace:*",
       },
     },
@@ -55,7 +55,7 @@
 
     "@mdi/svg": ["@mdi/svg@7.4.47", "", {}, "sha512-WQ2gDll12T9WD34fdRFgQVgO8bag3gavrAgJ0frN4phlwdJARpE6gO1YvLEMJR0KKgoc+/Ea/A0Pp11I00xBvw=="],
 
-    "@primer/octicons": ["@primer/octicons@19.43.0", "", { "dependencies": { "object-assign": "^4.1.1" } }, "sha512-sOFYFCvZm6Nk7SgjfGk801rWIN2XzwsbDrDLzJcQi+YeeFBWMCgEX9OPJc7/9HDYAUF3LeYiAFgXFDWeiPl1kA=="],
+    "@primer/octicons": ["@primer/octicons@19.44.0", "", { "dependencies": { "object-assign": "^4.1.1" } }, "sha512-QkvD8hhD3/9NW2PazZe1zUAjnsO0HjYriofbShIKwnzZ8s/XOeKn1RsEU9h1zIqxqUx+0rGsVTOBuzxpRgcc9w=="],
 
     "@redist-icons/fontawesome": ["@redist-icons/fontawesome@workspace:crates/fontawesome"],
 

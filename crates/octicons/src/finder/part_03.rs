@@ -173,6 +173,8 @@ pub(super) fn find_part_3(slug: &str) -> Option<Icon> {
         "webhook-16" => Some(icons::WEBHOOK_16),
         "workflow-16" => Some(icons::WORKFLOW_16),
         "workflow-24" => Some(icons::WORKFLOW_24),
+        "workflow-ai-16" => Some(icons::WORKFLOW_AI_16),
+        "workflow-ai-24" => Some(icons::WORKFLOW_AI_24),
         "wrap-16" => Some(icons::WRAP_16),
         "wrap-24" => Some(icons::WRAP_24),
         "x-12" => Some(icons::X_12),

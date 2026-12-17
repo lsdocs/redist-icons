@@ -185,6 +185,8 @@ pub(super) fn bind_part_3(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("WEBHOOK_16", icons::WEBHOOK_16)?;
     m.add("WORKFLOW_16", icons::WORKFLOW_16)?;
     m.add("WORKFLOW_24", icons::WORKFLOW_24)?;
+    m.add("WORKFLOW_AI_16", icons::WORKFLOW_AI_16)?;
+    m.add("WORKFLOW_AI_24", icons::WORKFLOW_AI_24)?;
     m.add("WRAP_16", icons::WRAP_16)?;
     m.add("WRAP_24", icons::WRAP_24)?;
     m.add("X_12", icons::X_12)?;
