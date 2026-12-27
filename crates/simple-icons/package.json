@@ -6,7 +6,7 @@
     "gen": "bun run main.ts"
   },
   "dependencies": {
-    "simple-icons": "16.41.0",
+    "simple-icons": "16.42.0",
     "common": "workspace:*"
   }
 }
