@@ -3,6 +3,8 @@ use crate::{Icon, icons};
 
 pub(super) fn find_part_17(slug: &str) -> Option<Icon> {
     match slug {
+        "xrp" => Some(icons::SI_XRP),
+        "xsplit" => Some(icons::SI_XSPLIT),
         "xstate" => Some(icons::SI_XSTATE),
         "xubuntu" => Some(icons::SI_XUBUNTU),
         "xyflow" => Some(icons::SI_XYFLOW),

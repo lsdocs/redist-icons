@@ -3,6 +3,8 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_15(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_TESTRAIL", icons::SI_TESTRAIL)?;
+    m.add("SI_TETHER", icons::SI_TETHER)?;
     m.add("SI_TEXTPATTERN", icons::SI_TEXTPATTERN)?;
     m.add("SI_TEXTUAL", icons::SI_TEXTUAL)?;
     m.add("SI_TGA", icons::SI_TGA)?;
@@ -201,7 +203,5 @@ pub(super) fn bind_part_15(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_USERVOICE", icons::SI_USERVOICE)?;
     m.add("SI_USPS", icons::SI_USPS)?;
     m.add("SI_UTORRENT", icons::SI_UTORRENT)?;
-    m.add("SI_UV", icons::SI_UV)?;
-    m.add("SI_V", icons::SI_V)?;
     Ok(())
 }

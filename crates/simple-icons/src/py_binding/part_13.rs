@@ -139,12 +139,14 @@ pub(super) fn bind_part_13(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_SIMPLEANALYTICS", icons::SI_SIMPLEANALYTICS)?;
     m.add("SI_SIMPLEICONS", icons::SI_SIMPLEICONS)?;
     m.add("SI_SIMPLEICONSCDN", icons::SI_SIMPLEICONSCDN)?;
+    m.add("SI_SIMPLEICONSSTANDARD", icons::SI_SIMPLEICONSSTANDARD)?;
     m.add("SI_SIMPLELOCALIZE", icons::SI_SIMPLELOCALIZE)?;
     m.add("SI_SIMPLELOGIN", icons::SI_SIMPLELOGIN)?;
     m.add("SI_SIMPLENOTE", icons::SI_SIMPLENOTE)?;
     m.add("SI_SIMPLEX", icons::SI_SIMPLEX)?;
     m.add("SI_SINAWEIBO", icons::SI_SINAWEIBO)?;
     m.add("SI_SINGAPOREAIRLINES", icons::SI_SINGAPOREAIRLINES)?;
+    m.add("SI_SINGLEPATH", icons::SI_SINGLEPATH)?;
     m.add("SI_SINGLESTORE", icons::SI_SINGLESTORE)?;
     m.add("SI_SITECORE", icons::SI_SITECORE)?;
     m.add("SI_SITEPOINT", icons::SI_SITEPOINT)?;
@@ -204,7 +206,5 @@ pub(super) fn bind_part_13(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_SONY", icons::SI_SONY)?;
     m.add("SI_SORIANA", icons::SI_SORIANA)?;
     m.add("SI_SOUNDCHARTS", icons::SI_SOUNDCHARTS)?;
-    m.add("SI_SOUNDCLOUD", icons::SI_SOUNDCLOUD)?;
-    m.add("SI_SOURCEENGINE", icons::SI_SOURCEENGINE)?;
     Ok(())
 }

@@ -3,6 +3,8 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_16(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_UV", icons::SI_UV)?;
+    m.add("SI_V", icons::SI_V)?;
     m.add("SI_V0", icons::SI_V0)?;
     m.add("SI_V2EX", icons::SI_V2EX)?;
     m.add("SI_V8", icons::SI_V8)?;
@@ -204,7 +206,5 @@ pub(super) fn bind_part_16(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_XML", icons::SI_XML)?;
     m.add("SI_XMPP", icons::SI_XMPP)?;
     m.add("SI_XO", icons::SI_XO)?;
-    m.add("SI_XRP", icons::SI_XRP)?;
-    m.add("SI_XSPLIT", icons::SI_XSPLIT)?;
     Ok(())
 }

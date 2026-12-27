@@ -136,12 +136,14 @@ pub(super) fn find_part_13(slug: &str) -> Option<Icon> {
         "simpleanalytics" => Some(icons::SI_SIMPLEANALYTICS),
         "simpleicons" => Some(icons::SI_SIMPLEICONS),
         "simpleiconscdn" => Some(icons::SI_SIMPLEICONSCDN),
+        "simpleiconsstandard" => Some(icons::SI_SIMPLEICONSSTANDARD),
         "simplelocalize" => Some(icons::SI_SIMPLELOCALIZE),
         "simplelogin" => Some(icons::SI_SIMPLELOGIN),
         "simplenote" => Some(icons::SI_SIMPLENOTE),
         "simplex" => Some(icons::SI_SIMPLEX),
         "sinaweibo" => Some(icons::SI_SINAWEIBO),
         "singaporeairlines" => Some(icons::SI_SINGAPOREAIRLINES),
+        "singlepath" => Some(icons::SI_SINGLEPATH),
         "singlestore" => Some(icons::SI_SINGLESTORE),
         "sitecore" => Some(icons::SI_SITECORE),
         "sitepoint" => Some(icons::SI_SITEPOINT),
@@ -201,8 +203,6 @@ pub(super) fn find_part_13(slug: &str) -> Option<Icon> {
         "sony" => Some(icons::SI_SONY),
         "soriana" => Some(icons::SI_SORIANA),
         "soundcharts" => Some(icons::SI_SOUNDCHARTS),
-        "soundcloud" => Some(icons::SI_SOUNDCLOUD),
-        "sourceengine" => Some(icons::SI_SOURCEENGINE),
         _ => None,
     }
 }
