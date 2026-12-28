@@ -3,6 +3,8 @@ use crate::icons;
 use pyo3::prelude::*;
 
 pub(super) fn bind_part_14(m: &Bound<PyModule>) -> PyResult<()> {
+    m.add("SI_SOUNDCLOUD", icons::SI_SOUNDCLOUD)?;
+    m.add("SI_SOURCEENGINE", icons::SI_SOURCEENGINE)?;
     m.add("SI_SOURCEFORGE", icons::SI_SOURCEFORGE)?;
     m.add("SI_SOURCEHUT", icons::SI_SOURCEHUT)?;
     m.add("SI_SOURCETREE", icons::SI_SOURCETREE)?;
@@ -204,7 +206,5 @@ pub(super) fn bind_part_14(m: &Bound<PyModule>) -> PyResult<()> {
     m.add("SI_TESTCAFE", icons::SI_TESTCAFE)?;
     m.add("SI_TESTIN", icons::SI_TESTIN)?;
     m.add("SI_TESTINGLIBRARY", icons::SI_TESTINGLIBRARY)?;
-    m.add("SI_TESTRAIL", icons::SI_TESTRAIL)?;
-    m.add("SI_TETHER", icons::SI_TETHER)?;
     Ok(())
 }

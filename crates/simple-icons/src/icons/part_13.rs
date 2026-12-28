@@ -1470,6 +1470,17 @@ pub const SI_SIMPLEICONSCDN: Icon = Icon {
     license: None,
 };
 
+/// simpleiconsstandard
+pub const SI_SIMPLEICONSSTANDARD: Icon = Icon {
+    svg: r##"<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Simple Icons Standard</title><path d="M15.48 1.112A6 6 0 1 0 12 12a6 6 0 0 1 5.196 9h1.678A7.5 7.5 0 0 0 12 10.5a4.5 4.5 0 1 1 2.61-8.166ZM9 6l1.2-1.2L12 6.6 18.3.3l1.2 1.2L12 9Zm-1.5 9v1.5H9v6H4.5V24h15v-1.5H15v-6h1.5V15Zm3 1.5h3v6h-3Zm-6 1.5a7.5 7.5 0 0 0 .7 3h1.5a6 6 0 0 1-.7-3Z"/></svg>"##,
+    slug: "simpleiconsstandard",
+    title: "Simple Icons Standard",
+    hex: "141517",
+    source: "https://github.com/simple-icons/standard/blob/d19325567e6ddcbaf3aa74f7b974db8e325f569b/web/mark.svg",
+    guidelines: None,
+    license: None,
+};
+
 /// simplelocalize
 pub const SI_SIMPLELOCALIZE: Icon = Icon {
     svg: r##"<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>SimpleLocalize</title><path d="M9.62 1.5q1.63 0 3.017.834a6.1 6.1 0 0 1 2.175 2.197 3.5 3.5 0 0 1 1.988-.606q1.5 0 2.55 1.06 1.05 1.062 1.05 2.577a4 4 0 0 1-.225 1.327q1.65.34 2.738 1.667Q24 11.882 24 13.625q0 1.326-.637 2.444a4.7 4.7 0 0 1-1.666 1.715c-1.966 1.409-6.07 3.414-11.223 4.683-1.866.459 3.785-3.98.853-3.98q-.15 0-.24-.011L5.4 18.475a5.17 5.17 0 0 1-2.7-.74 5.53 5.53 0 0 1-1.969-1.99A5.3 5.3 0 0 1 0 13.02q0-1.78 1.013-3.183T3.6 7.866v-.303a6 6 0 0 1 .806-3.032A6 6 0 0 1 6.6 2.315 5.86 5.86 0 0 1 9.62 1.5"/></svg>"##,
@@ -1532,6 +1543,17 @@ pub const SI_SINGAPOREAIRLINES: Icon = Icon {
     title: "Singapore Airlines",
     hex: "F99F1C",
     source: "https://www.singaporeair.com",
+    guidelines: None,
+    license: None,
+};
+
+/// singlepath
+pub const SI_SINGLEPATH: Icon = Icon {
+    svg: r##"<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Singlepath</title><path d="M17.25 0h5Q24 0 24 1.75v5q0 1.75-1.75 1.75h-5q-1.75 0-1.75-1.75v-.375h-8a1.75 1.75 0 0 0 0 3.5h9a6 6 0 0 1 0 12h-8v.375Q8.5 24 6.75 24h-5Q0 24 0 22.25v-5q0-1.75 1.75-1.75h5q1.75 0 1.75 1.75v.375h8a1.75 1.75 0 0 0 0-3.5h-9a6 6 0 0 1 0-12h8V1.75Q15.5 0 17.25 0m1 2.375q-.375 0-.375.375v3q0 .375.375.375h3q.375 0 .375-.375v-3q0-.375-.375-.375Zm-15.5 15.5q-.375 0-.375.375v3q0 .375.375.375h3q.375 0 .375-.375v-3q0-.375-.375-.375Z"/></svg>"##,
+    slug: "singlepath",
+    title: "Singlepath",
+    hex: "315BFF",
+    source: "https://github.com/LitoMore/singlepath/blob/6ea0f1d81407a9aefd1138656007e571e1e663ee/web/public/mark.svg",
     guidelines: None,
     license: None,
 };
@@ -2181,28 +2203,6 @@ pub const SI_SOUNDCHARTS: Icon = Icon {
     title: "Soundcharts",
     hex: "0C1528",
     source: "https://soundcharts.com/img/soundcharts-logo.svg",
-    guidelines: None,
-    license: None,
-};
-
-/// soundcloud
-pub const SI_SOUNDCLOUD: Icon = Icon {
-    svg: r##"<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>SoundCloud</title><path d="M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.747.747 0 0 1 .452-.724s.75-.513 2.333-.513a5.364 5.364 0 0 1 2.763.755 5.433 5.433 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373ZM10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0ZM9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0Zm-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0Zm-1.647.77a26.108 26.108 0 0 1-.008 7.147.272.272 0 0 1-.542 0 27.955 27.955 0 0 1 0-7.147.275.275 0 0 1 .55 0Zm-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0Zm-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0Z"/></svg>"##,
-    slug: "soundcloud",
-    title: "SoundCloud",
-    hex: "FF5500",
-    source: "https://press.soundcloud.com",
-    guidelines: None,
-    license: None,
-};
-
-/// sourceengine
-pub const SI_SOURCEENGINE: Icon = Icon {
-    svg: r##"<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Source Engine</title><path d="M19.865.716h-.26L7.64.784a12.76 12.76 0 0 0-7.01 1.69l.002.001A1.211 1.211 0 0 0 1.21 4.75c.35 0 .662-.148.883-.383a10.321 10.321 0 0 1 8.818-.462c5.275 2.165 7.805 8.22 5.64 13.495a10.283 10.283 0 0 1-2.495 3.613l.01.013a1.21 1.21 0 1 0 1.63 1.69 12.638 12.638 0 0 0 3.04-4.419c.05-.118 4.952-12.06 4.964-12.093A3.992 3.992 0 0 0 21.522.996c-.55-.226-1.064-.278-1.657-.28zM6.067 6.851c-2.635 0-5.342.807-5.342 3.941 0 2.16 1.946 2.85 3.893 3.277 2.422.522 3.823.878 3.823 1.9 0 1.187-1.235 1.567-2.208 1.567-1.33 0-2.564-.594-2.588-2.066H.44c.143 3.252 2.92 4.32 5.77 4.32 2.801 0 5.603-1.044 5.603-4.273 0-2.28-1.923-2.992-3.894-3.443-1.923-.45-3.823-.617-3.823-1.828 0-.997 1.116-1.14 1.877-1.14 1.21 0 2.207.357 2.302 1.662h3.205c-.26-3.015-2.73-3.917-5.413-3.917z"/></svg>"##,
-    slug: "sourceengine",
-    title: "Source Engine",
-    hex: "F79A10",
-    source: "https://developer.valvesoftware.com/favicon.ico",
     guidelines: None,
     license: None,
 };
