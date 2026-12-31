@@ -40,6 +40,29 @@ def "nur gen" [
     ^uv run pre-commit run --all-files | complete | get stdout | print
 }
 
+# Prepares a release of packs without a new npm version, e.g. after a fix
+# in the generator: `7.3.1` becomes `7.3.2-post.1` (on PyPI `7.3.1.post1`),
+# that `7.3.2-post.2`. Merging the change to main releases them.
+def "nur post-release" [
+    ...dirs: string # Packs to release (directories under crates/)
+] {
+    let known = all-packs | get dir
+    if ($dirs | is-empty) {
+        error make --unspanned {msg: $"name the packs: ($known | str join ', ')"}
+    }
+    for dir in $dirs {
+        if $dir not-in $known {
+            error make --unspanned {msg: $"unknown pack: ($dir) \(one of ($known | str join ', '))"}
+        }
+    }
+    for dir in $dirs {
+        let next = set-post-release $"crates/($dir)"
+        print $"($dir): ($next.cargo), on PyPI ($next.python)"
+    }
+    run-cmd cargo update --workspace
+    run-cmd uv lock
+}
+
 # Format the Rust, TypeScript and Python code (`--check` only checks).
 def "nur fmt" [--check] {
     if $check {
@@ -53,11 +76,12 @@ def "nur fmt" [--check] {
     }
 }
 
-# What CI runs (lsdocs/.github's ci.yml): formatting, clippy, the Rust and
-# Python tests, mypy, the pre-commit hooks and the scripts' tests.
+# What CI runs (lsdocs/.github's ci.yml): formatting, clippy, the TypeScript,
+# Rust and Python tests, mypy, the pre-commit hooks and the scripts' tests.
 def "nur ci" [] {
     run-cmd bun install --frozen-lockfile
     nur fmt --check
+    run-cmd bun test common
     run-cmd cargo clippy --workspace --all-targets -- -D warnings
     run-cmd cargo test --workspace
     run-cmd uv sync --all-groups

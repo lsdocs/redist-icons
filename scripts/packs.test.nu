@@ -98,9 +98,60 @@ def "test stale-packs" [] {
     assert equal (stale-packs) [] "regenerate them: nur gen --changed origin/main"
 }
 
+def "test npm-version" [] {
+    assert equal (npm-version "7.3.1") "7.3.1"
+    assert equal (npm-version "7.3.2-post.1") "7.3.1"
+    assert equal (npm-version "7.4.48-post.12") "7.4.47"
+    # Not a post-release: compared as it is, so it counts as stale.
+    assert equal (npm-version "7.3.2-rc.1") "7.3.2-rc.1"
+}
+
+def "test next-post-release" [] {
+    assert equal (next-post-release "7.3.1") {cargo: "7.3.2-post.1", python: "7.3.1.post1"}
+    assert equal (next-post-release "7.3.2-post.1") {cargo: "7.3.2-post.2", python: "7.3.1.post2"}
+    assert equal (next-post-release "7.4.48-post.9") {cargo: "7.4.48-post.10", python: "7.4.47.post10"}
+}
+
+# Only the package's version changes: not a dependency's, nor the rest.
+def "test set-post-release" [] {
+    let dir = mktemp -d
+    let cargo = "[package]\nname = \"x\"\nversion = \"7.3.1\"\n\n[dependencies.y]\nversion = \"7.3.1\"\n"
+    let python = "[project]\nname = \"x\"\ndynamic = [\"version\", \"description\", \"license\"]\n"
+    $cargo | save $"($dir)/Cargo.toml"
+    $python | save $"($dir)/pyproject.toml"
+    set-post-release $dir
+    assert equal (open --raw $"($dir)/Cargo.toml") ($cargo | str replace "version = \"7.3.1\"" "version = \"7.3.2-post.1\"")
+    let project = open $"($dir)/pyproject.toml" | get project
+    assert equal $project.version "7.3.1.post1"
+    assert equal $project.dynamic ["description", "license"]
+    set-post-release $dir
+    assert equal (open $"($dir)/Cargo.toml" | get package.version) "7.3.2-post.2"
+    assert equal (open $"($dir)/pyproject.toml" | get project.version) "7.3.1.post2"
+    rm -rf $dir
+}
+
+# A post-release's Python version says the same as its crate's: maturin
+# would make `7.3.2.post1` of `7.3.2-post.1`, which is after 7.3.2.
+def "test python-versions" [] {
+    for pack in (all-packs) {
+        let crate = open $"crates/($pack.dir)/Cargo.toml" | get package.version
+        let project = open $"crates/($pack.dir)/pyproject.toml" | get project
+        let post = $crate | parse --regex '-post\.(?<n>\d+)$'
+        if ($post | is-empty) {
+            assert ("version" in $project.dynamic) $"($pack.dir): the Python version is the crate's"
+        } else {
+            assert equal $project.version $"(npm-version $crate).post($post.0.n)"
+        }
+    }
+}
+
 # Runs every test (`nur test-scripts`, part of `nur ci`).
 export def run-tests [] {
     test stale-packs
+    test npm-version
+    test next-post-release
+    test set-post-release
+    test python-versions
     test unreleased-packs-all-published
     test unreleased-packs-new-version
     test unreleased-packs-tagged

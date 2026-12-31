@@ -24,6 +24,7 @@ jobs:
       crate: ${{ steps.pack.outputs.crate }}
       version: ${{ steps.pack.outputs.version }}
       npm: ${{ steps.pack.outputs.npm }}
+      npm-version: ${{ steps.pack.outputs.npm-version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,11 +46,14 @@ jobs:
             exit 1
           fi
           npm=$(jq -r '.dependencies | keys[] | select(. != "common")' "crates/${dir}/package.json")
+          # Not always the crate's: see `nur post-release`.
+          npm_version=$(jq -r --arg npm "$npm" '.dependencies[$npm]' "crates/${dir}/package.json")
           {
             echo "dir=${dir}"
             echo "crate=${crate}"
             echo "version=${version}"
             echo "npm=${npm}"
+            echo "npm-version=${npm_version}"
           } >> "$GITHUB_OUTPUT"
 
   release:
@@ -63,13 +67,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
           NPM: ${{ needs.pack.outputs.npm }}
-          VERSION: ${{ needs.pack.outputs.version }}
+          NPM_VERSION: ${{ needs.pack.outputs.npm-version }}
         run: |
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "$TAG already has a release"
             exit 0
           fi
-          notes="Redistributes [${NPM} v${VERSION}](https://www.npmjs.com/package/${NPM}/v/${VERSION})."
+          notes="Redistributes [${NPM} v${NPM_VERSION}](https://www.npmjs.com/package/${NPM}/v/${NPM_VERSION})."
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" \
             --notes "$notes" --verify-tag --latest=false
 

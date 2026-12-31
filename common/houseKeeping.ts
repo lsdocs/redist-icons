@@ -4,6 +4,7 @@ import * as path from "node:path";
 import * as fs from "node:fs/promises";
 import { parse, stringify } from "smol-toml";
 import which from "which";
+import { dynamicPythonVersion, npmVersion } from "./version.ts";
 
 const red = (str: string) => styleText("red", str);
 const yellow = (str: string) => styleText("yellow", str);
@@ -79,7 +80,8 @@ export async function copyPkgMeta(
   } else {
     console.log("Crate license is already up-to-date with", npmPkg, "info.");
   }
-  if (oldVersion != npmPkgInfo.version) {
+  // A post-release of this npm version stays one.
+  if (npmVersion(oldVersion) != npmPkgInfo.version) {
     parsedCrateMeta.package.version = npmPkgInfo.version;
     modCrateMeta = true;
     console.log(
@@ -88,6 +90,9 @@ export async function copyPkgMeta(
       "from",
       oldVersion,
     );
+    const pyprojectPath = path.join(thisDir, "pyproject.toml");
+    const pyproject = await fs.readFile(pyprojectPath, "utf-8");
+    await fs.writeFile(pyprojectPath, dynamicPythonVersion(pyproject), "utf-8");
   } else {
     console.log(
       "Crate version",
