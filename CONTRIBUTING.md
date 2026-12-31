@@ -27,11 +27,35 @@ and runs the pre-commit hooks, which format the generated sources.
    that commit is on it: if a newer version comes out before the merge, tick the rebase box in the
    PR's description.
    CI fails on a pack PR until its sources are regenerated (`nur test-scripts` checks that each
-   crate's version is its npm package's), so a PR cannot be merged with stale sources; make the
+   crate's version is its npm package's, or a post-release of it), so a PR cannot be merged with stale sources; make the
    `CI` checks required on `main`.
 3. Merging the PR is the release: `release.yml` tags each pack whose version is neither on
    crates.io nor tagged (`<crate>/v<version>`; `nur release-tags` prints them), and `tag.yml` publishes the tagged pack to crates.io and PyPI and
    creates its GitHub release.
+
+### Without a new npm version
+
+A fix to a pack itself (its generator, bindings or docs) can be released before
+its npm package has a new version:
+
+```shell
+nur post-release fontawesome
+```
+
+| npm              | crates.io      | PyPI          |
+| ---------------- | -------------- | ------------- |
+| `7.3.1`          | `7.3.1`        | `7.3.1`       |
+| (no new version) | `7.3.2-post.1` | `7.3.1.post1` |
+| (no new version) | `7.3.2-post.2` | `7.3.1.post2` |
+| `7.3.2`          | `7.3.2`        | `7.3.2`       |
+
+Semver has no post-releases, and crates.io takes no second `7.3.1`, with build
+metadata or without. So the crate's version is a pre-release of the next patch
+version, which npm may or may not publish. Cargo gives it only to those who ask
+for it: `7.3.1` does not match it, while `7.3.2-post.1` matches it, later
+post-releases of the same npm version, and npm's later versions up to 8. A
+post-release of one of those must be asked for again.
+Merging the change to `main` is the release, as above.
 
 ## Generating sources with bun
 

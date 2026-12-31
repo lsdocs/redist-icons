@@ -10,7 +10,8 @@ const ROOT = path self ..
 # package.json (`bun run gen:<task>`).
 export def all-packs []: nothing -> table<dir: string, crate: string, npm: string, task: string> {
     let scripts = open ($ROOT | path join package.json) | get scripts
-    glob ($ROOT | path join crates/*/Cargo.toml)
+    # With `/` on Windows too: a glob reads `\` as an escape.
+    glob ($ROOT | path join crates/*/Cargo.toml | str replace --all '\' '/')
     | sort
     | each {|manifest|
         let dir = $manifest | path dirname | path basename
@@ -79,9 +80,57 @@ export def unreleased-packs [
     | where {|p| $p.version not-in (do $published $p.crate) and $"($p.crate)/v($p.version)" not-in $tags }
 }
 
+# A post-release version's parts: `7.3.2-post.1` is the first one of npm's
+# 7.3.1. Empty for any other version.
+def post-parts [version: string]: nothing -> table<minor: string, patch: string, post: string> {
+    $version | parse --regex '^(?<minor>\d+\.\d+)\.(?<patch>\d+)-post\.(?<post>\d+)$'
+}
+
+# The npm version that a crate's version stands for (common/version.ts has
+# the same rule, for the generator).
+export def npm-version [version: string]: nothing -> string {
+    let parts = post-parts $version
+    if ($parts | is-empty) { return $version }
+    $"($parts.0.minor).(($parts.0.patch | into int) - 1)"
+}
+
+# The versions of the next release of a pack at `version` without a new npm
+# version. Semver has no post-releases: the crate's is a pre-release of the
+# next patch version, so that it is after npm's version and before its next
+# one. Python has them, and would take the crate's for one of the next patch
+# version: its version is its own.
+export def next-post-release [version: string]: nothing -> record<cargo: string, python: string> {
+    let parts = post-parts $version
+    let post = if ($parts | is-empty) { 1 } else { ($parts.0.post | into int) + 1 }
+    let npm = npm-version $version
+    let next = $npm | split row "." | update 2 {|| ($in | into int) + 1 } | str join "."
+    {cargo: $"($next)-post.($post)", python: $"($npm).post($post)"}
+}
+
+# Makes the pack in `dir` (its path) the next post-release: sets the
+# versions in its Cargo.toml and pyproject.toml, and returns them.
+export def set-post-release [dir: string]: nothing -> record<cargo: string, python: string> {
+    let manifest = $dir | path join Cargo.toml
+    let pyproject = $dir | path join pyproject.toml
+    let next = next-post-release (open $manifest | get package.version)
+    open --raw $manifest
+    | str replace --regex '(?m)^version = "[^"]*"' $'version = "($next.cargo)"'
+    | save --force $manifest
+    let python = $'version = "($next.python)"'
+    let text = open --raw $pyproject
+    if ("version" in (open $pyproject | get project)) {
+        $text | str replace --regex '(?m)^version = "[^"]*"' $python
+    } else {
+        $text | str replace --regex '(?m)^dynamic = \["version", ' $"($python)\ndynamic = ["
+    }
+    | save --force $pyproject
+    $next
+}
+
 # The packs whose crate version (crates/<dir>/Cargo.toml, set by the
-# generator) is not their npm package's (crates/<dir>/package.json): their
-# sources were not regenerated after the npm package was updated.
+# generator) is not their npm package's (crates/<dir>/package.json) or a
+# post-release of it: their sources were not regenerated after the npm
+# package was updated.
 export def stale-packs []: nothing -> list<record<dir: string, crate: string, npm: string>> {
     all-packs | each {|p|
         let base = $ROOT | path join crates $p.dir
@@ -90,5 +139,5 @@ export def stale-packs []: nothing -> list<record<dir: string, crate: string, np
             crate: (open ($base | path join Cargo.toml) | get package.version)
             npm: (open ($base | path join package.json) | get dependencies | get $p.npm)
         }
-    } | where {|p| $p.crate != $p.npm }
+    } | where {|p| (npm-version $p.crate) != $p.npm }
 }
