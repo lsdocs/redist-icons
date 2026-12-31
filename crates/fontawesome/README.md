@@ -15,6 +15,9 @@ package is intended to easily inject SVG data into HTML documents. Thus, we have
 stripped any `width` and `height` fields from the `<svg>` element, while
 retaining any `viewBox` field in the `<svg>` element.
 
+Each SVG has Font Awesome's credit in a comment, which the icons' license
+(CC-BY-4.0) asks for. If you strip it, give credit in another way.
+
 ## Usage
 
 All icons are instantiated as constants using the `Icon` data structure.
