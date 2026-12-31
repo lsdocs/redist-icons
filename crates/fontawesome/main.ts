@@ -1,6 +1,9 @@
+import * as fs from "node:fs/promises";
+import * as path from "node:path";
 import { loadConfig, optimize } from "svgo";
 import {
   copyPkgMeta,
+  getPkgDir,
   GeneratedBinding,
   GeneratedFinder,
   GeneratedIcons,
@@ -17,7 +20,6 @@ import npmPkgInfo from "@fortawesome/fontawesome-free/package.json" with { type:
 const npmPkg = "@fortawesome/fontawesome-free";
 
 type IconData = {
-  raw: string;
   lastModified: number;
   width: number;
   height: number;
@@ -38,6 +40,8 @@ const rsLibFinder: GeneratedFinder = {
 if (import.meta.main) {
   console.log("Generating crate from", npmPkg, "source.");
   const crateInfo = await copyPkgMeta(npmPkg, npmPkgInfo, "LICENSE.txt");
+
+  const pkgDir = getPkgDir(npmPkg);
 
   // get total icons
   let total = 0;
@@ -87,9 +91,15 @@ def get_icon(slug: str) -> Icon | None: ...
         }
 
         const data = <IconData>style[1];
-        const svgData = data.raw;
         const family = <string>style[0];
+        // Not `data.raw`: only the files have the credit that the icons'
+        // license (CC-BY-4.0) asks for, in a comment.
+        const svgFile = path.join(pkgDir, "svgs", family, `${slug}.svg`);
+        const svgData = await fs.readFile(svgFile, "utf-8");
         const optimized = optimize(svgData, svgoConfig);
+        if (!optimized.data.includes("<!--! Font Awesome Free")) {
+          throw new Error(`${family}/${slug} has no credit`);
+        }
 
         const constName = `${family}-${slug}`
           .toUpperCase()
