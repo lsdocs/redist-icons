@@ -12,7 +12,8 @@ classifiers = [
 ]
 readme = "README.md"
 license-files = ["LICENSE"]
-dynamic = ["version", "description", "license"]
+version = "7.3.1.post1"
+dynamic = ["description", "license"]
 
 [project.urls]
 source = "https://github.com/lsdocs/redist-icons"
