@@ -35,7 +35,7 @@ jobs:
           persist-credentials: true # zizmor: ignore[artipacked] needed for git push; no artifacts are uploaded
       # nur only: the task reads manifests and crates.io's index.
       - uses: cargo-bins/cargo-binstall@7798e8ee46eeeed4ee36147331e6e758adb40222 # v1.31.0
-      - uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5.9.0
+      - uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5.9.1
         with:
           install_args: cargo:nur
           cache: false
